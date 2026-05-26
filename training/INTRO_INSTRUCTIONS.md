@@ -75,26 +75,26 @@ TODOs are numbered by section. `TODO 4.2` = Section 4, second task.
 
 ---
 
-## Suggested facilitation flow (~75 minutes)
+## Suggested facilitation flow
 
-| Time | Section |
-|------|---------|
-| 0:00 – 0:08 | Section 0 — Setup and orientation |
-| 0:08 – 0:15 | Section 1 — curl orientation |
-| 0:15 – 0:27 | Section 2 — GET endpoints |
-| 0:27 – 0:35 | Section 3 — Filtered GET |
-| 0:35 – 0:50 | Section 4 — POST, PUT, DELETE |
-| 0:50 – 1:00 | Section 5 — Authentication guard |
-| 1:00 – 1:07 | Section 6 — Request validation |
-| 1:07 – 1:17 | Section 7 — Local logging |
-| 1:17 – 1:27 | Section 8 — Write tests |
-| 1:27 – 1:30 | Wrap-up |
+| Section |
+|---------|
+| Section 0 — Setup and orientation |
+| Section 1 — curl orientation |
+| Section 2 — GET endpoints |
+| Section 3 — Filtered GET |
+| Section 4 — POST, PUT, DELETE |
+| Section 5 — Authentication guard |
+| Section 6 — Request validation |
+| Section 7 — Local logging |
+| Section 8 — Write tests |
+| Wrap-up |
 
-**60-minute version:** Skip Section 3 and Section 7. Cover the core
+**Shorter session:** Skip Section 3 and Section 7. Cover the core
 HTTP method and auth concepts in Sections 2, 4, 5, 6, and 8.
 
-**90-minute stretch:** After completing all sections, attempt the
-optional stretch tasks at the end of the exercise notebook.
+**Stretch:** After completing all sections, attempt the optional
+stretch tasks at the end of the exercise notebook.
 
 ---
 

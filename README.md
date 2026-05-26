@@ -1,7 +1,7 @@
 # API Training Demo
 
 A hands-on Spring Boot exercise for the 84.51° API learning pathway.
-Clone the repo, follow the notebook, and build a working Book API in ~75 minutes.
+Clone the repo, follow the notebook, and build a working Book API.
 
 ## Training files
 
