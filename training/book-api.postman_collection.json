@@ -1,0 +1,307 @@
+{
+  "info": {
+    "name": "Book API — Training Demo",
+    "description": "Import this collection alongside book-api.postman_environment.json.\nRequests are organized by notebook section. Work through them top to bottom as you complete each TODO.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Section 2 — GET Endpoints",
+      "item": [
+        {
+          "name": "GET all books",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/books",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "books"]
+            },
+            "description": "CURL 2.1 — Expected: 200 with a JSON array of 3 books."
+          }
+        },
+        {
+          "name": "GET book by ID (found)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/books/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "books", "1"]
+            },
+            "description": "CURL 2.2 — Expected: 200 with a single book object."
+          }
+        },
+        {
+          "name": "GET book by ID (not found)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/books/999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "books", "999"]
+            },
+            "description": "CURL 2.2 — Expected: 404."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Section 3 — Filtered GET",
+      "item": [
+        {
+          "name": "GET books by genre (results)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/books?genre=sci-fi",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "books"],
+              "query": [
+                {
+                  "key": "genre",
+                  "value": "sci-fi"
+                }
+              ]
+            },
+            "description": "CURL 3.1 — Expected: 200 with only the Dune entry."
+          }
+        },
+        {
+          "name": "GET books by genre (empty)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/books?genre=mystery",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "books"],
+              "query": [
+                {
+                  "key": "genre",
+                  "value": "mystery"
+                }
+              ]
+            },
+            "description": "CURL 3.1 — Expected: 200 with an empty array (not 404)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Section 4 — Write Operations",
+      "item": [
+        {
+          "name": "POST create book",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"The Hobbit\",\n  \"author\": \"J.R.R. Tolkien\",\n  \"genre\": \"fantasy\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/books",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "books"]
+            },
+            "description": "CURL 4.1 — Expected: 201 with the created book and an assigned id.\n\nNote: auth guard is not active yet. Add the X-API-Key header in Section 5."
+          }
+        },
+        {
+          "name": "PUT update book (found)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"The Pragmatic Programmer (2nd Ed.)\",\n  \"author\": \"David Thomas\",\n  \"genre\": \"technology\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/books/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "books", "1"]
+            },
+            "description": "CURL 4.2 — Expected: 200 with the updated book."
+          }
+        },
+        {
+          "name": "PUT update book (not found)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Ghost Book\",\n  \"author\": \"Nobody\",\n  \"genre\": \"fiction\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/books/999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "books", "999"]
+            },
+            "description": "CURL 4.2 — Expected: 404."
+          }
+        },
+        {
+          "name": "DELETE book",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/books/2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "books", "2"]
+            },
+            "description": "CURL 4.3 — Expected: 204 No Content."
+          }
+        },
+        {
+          "name": "GET deleted book (confirm 404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/books/2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "books", "2"]
+            },
+            "description": "CURL 4.3 follow-up — Expected: 404 confirming the deletion."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Section 5 — Auth Guard",
+      "item": [
+        {
+          "name": "POST without API key (expect 401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Unauthorized Book\",\n  \"author\": \"Hacker\",\n  \"genre\": \"crime\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/books",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "books"]
+            },
+            "description": "CURL 5.1 — Expected: 401. No X-API-Key header is included."
+          }
+        },
+        {
+          "name": "POST with API key (expect 201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Authorized Book\",\n  \"author\": \"Valid Author\",\n  \"genre\": \"fiction\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/books",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "books"]
+            },
+            "description": "CURL 5.3 — Expected: 201. The X-API-Key header value comes from the environment variable."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Section 6 — Request Validation",
+      "item": [
+        {
+          "name": "POST with blank fields (expect 400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"\",\n  \"author\": \"\",\n  \"genre\": \"fiction\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/books",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "books"]
+            },
+            "description": "CURL 6.1 — Expected: 400 Bad Request."
+          }
+        }
+      ]
+    }
+  ]
+}
