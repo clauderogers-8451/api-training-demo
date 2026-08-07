@@ -387,6 +387,17 @@ in the response body?
 
 ## Section 5 — Authentication Guard
 
+> [!WARNING]
+> ⚠️ **Not production-ready authentication.** This section uses a static API
+> key to illustrate how servlet filters work — header extraction, conditional
+> logic, and short-circuiting the filter chain. It is intentionally simplified.
+> In a real service you would not use a shared static key for authentication;
+> instead you would integrate Spring Security with an OAuth2/JWT bearer token
+> flow, where tokens carry identity, scopes, and expiry and are verified against
+> an authorization server. The mechanics you learn here (reading headers,
+> returning error responses, calling `filterChain.doFilter`) apply directly to
+> that more complete approach.
+
 **File:** `src/main/java/com/apiTraining/demo/filter/ApiKeyFilter.java`
 
 The filter class is registered and already knows which HTTP methods to
@@ -461,6 +472,13 @@ Give an example of an authorization rule that could apply to this API.
 The API key lives in `application.properties`. Why is this safer than
 hardcoding it directly in `ApiKeyFilter.java`? What would be the next
 step in a real production service?
+
+In production, static API keys are replaced with short-lived tokens issued
+by an authorization server (e.g. Keycloak, Okta, or AWS Cognito) using the
+OAuth2/OpenID Connect protocol. The client obtains a signed JWT, sends it
+as a `Bearer` token in the `Authorization` header, and the service verifies
+the signature and claims — without any shared secret. Spring Security's
+`oauth2ResourceServer()` DSL handles this out of the box.
 
 ---
 
